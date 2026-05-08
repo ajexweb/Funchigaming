@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <title>Ajex Web • The Architect</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-elevated: #050505;
+            --bg-card: #0A0A0A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #AAAAAA;
+            --text-muted: #666666;
+            --border-base: #1F1F1F;
+            --border-accent: #333333;
+            --shadow-soft: rgba(255,255,255,0.05);
+            --shadow-medium: rgba(255,255,255,0.10);
+            --shadow-strong: rgba(255,255,255,0.18);
+            --transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--bg-pure);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--bg-pure);
+            position: relative;
+            border-left: 1px solid var(--border-base);
+            border-right: 1px solid var(--border-base);
+        }
+
+        /* PREMIUM GLASS NAV */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 680px;
+            padding: 18px 24px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(32px) saturate(200%);
+            border-bottom: 1px solid var(--border-base);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-back {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-back:active {
+            transform: translateX(-6px) scale(0.92);
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            height: 100dvh;
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .portrait-frame {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--text-primary);
+            box-shadow: 0 0 0 12px var(--bg-pure), 
+                        0 30px 80px var(--shadow-strong);
+            margin-bottom: 32px;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 8px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .hero-tagline {
+            font-size: 17px;
+            max-width: 480px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* SECTION HEADER */
+        .section-header {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 80px 0 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-base);
+        }
+
+        /* STORY / BIO */
+        .story-section {
+            padding: 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 42px;
+        }
+
+        .story-para {
+            font-size: 16px;
+            line-height: 1.85;
+            color: #CCCCCC;
+            font-weight: 400;
+        }
+
+        .story-para strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .quote {
+            padding: 36px 28px;
+            background: var(--bg-card);
+            border-left: 4px solid var(--text-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* JOURNEY TIMELINE */
+        .timeline {
+            padding: 0 28px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 42px;
+            margin-bottom: 48px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 18px;
+            height: 18px;
+            background: var(--bg-pure);
+            border: 2px solid var(--text-primary);
+            border-radius: 50%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 24px;
+            bottom: -40px;
+            width: 2px;
+            background: var(--border-base);
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-year {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* SKILLS MATRIX */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            padding: 0 28px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--text-primary);
+        }
+
+        .skill-name {
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* PROJECTS SHOWCASE */
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            padding: 0 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-base);
+        }
+
+        .project-card .project-info {
+            padding: 28px;
+        }
+
+        .project-tag {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* TERMINAL STATS */
+        .terminal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent);
+            border-radius: 20px;
+            padding: 36px 28px;
+            margin: 0 28px;
+        }
+
+        .terminal-header {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-top: 1px solid var(--border-base);
+        }
+
+        /* CONTACT */
+        .contact-section {
+            padding: 60px 28px 100px;
+            text-align: center;
+        }
+
+        .btn-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 42px;
+            background: var(--text-primary);
+            color: var(--bg-pure);
+            border-radius: 9999px;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: var(--transition);
+            margin: 12px;
+        }
+
+        .btn-premium:active {
+            transform: scale(0.95);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 60px 28px 40px;
+            text-align: center;
+            opacity: 0.3;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- NAV -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <a href="index.html" class="btn-back" id="btn-back">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </a>
+            </div>
+            <div class="nav-brand">AJEX WEB</div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero-section fade-in">
+            <div class="portrait-frame">
+                <img src="dev.png" alt="Ajay Saini" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'168\' height=\'168\'><rect width=\'168\' height=\'168\' fill=\'%23111\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'62\' fill=\'%23555\' text-anchor=\'middle\' dominant-baseline=\'middle\'>AS</text></svg>'">
+            </div>
+            <h1 class="hero-name">Ajex Web</h1>
+            <div class="hero-title">Founder • Chief Architect • One Man Army</div>
+            <p class="hero-tagline">
+                From the quiet village to building elite digital ecosystems. 
+                I don't just code — I architect unbreakable realities.
+            </p>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="story-section">
+            <div class="section-header fade-in">THE ORIGIN STORY</div>
+            
+            <p class="story-para fade-in">
+                Every digital revolution begins in silence. My journey didn't start in a high-tech corporate office or a crowded Silicon Valley garage. It originated from the grounded reality of <strong>Home Town </strong> Hanumangarh, Rajasthan, India.
+            </p>
+
+            <div class="quote fade-in">
+                "I don't just build applications. I engineer digital ecosystems. I am the architect of my own matrix."
+            </div>
+
+            <p class="story-para fade-in">
+                Under the foundation of <strong>Ajex Web Enterprise</strong>, I operate as a one-man army at just 20 years old. My vision was never to create simple tools, but to architect massive, self-sustaining infrastructures that dominate their domain.
+            </p>
+
+            <p class="story-para fade-in">
+                Today this vision lives through <strong>Strugx Elite</strong> — India’s most secure premium social network, powered by <strong>Zeb Coin</strong> economy and built on a <strong>0-Second Engine</strong>.
+            </p>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="timeline">
+            <div class="section-header fade-in">THE JOURNEY</div>
+            
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2023</div>
+                <div class="timeline-title">Birth of Ajex Web</div>
+                <p class="story-para">Started coding from a small room in Hanumangarh with a single laptop.</p>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2024</div>
+                <div class="timeline-title">ZebZar Cloud Studio</div>
+                <p class="story-para">Built a complete encrypted cloud infrastructure from scratch.</p>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2025</div>
+                <div class="timeline-title">Strugx Elite Vision</div>
+                <p class="story-para">Designed and coded India’s most premium secure social platform.</p>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2026</div>
+                <div class="timeline-title">Official Launch</div>
+                <p class="story-para">Strugx Elite goes live on May 16, 2026.</p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section>
+            <div class="section-header fade-in">ARCHITECTURE STACK</div>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">Frontend Mastery</div>
+                <div class="skill-card fade-in">Backend Systems</div>
+                <div class="skill-card fade-in">NoSQL Databases</div>
+                <div class="skill-card fade-in">Real-time Engines</div>
+                <div class="skill-card fade-in">End-to-End Encryption</div>
+                <div class="skill-card fade-in">UI/UX Architecture</div>
+                <div class="skill-card fade-in">Cloud Infrastructure</div>
+                <div class="skill-card fade-in">Performance Systems</div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section>
+            <div class="section-header fade-in">CREATIONS</div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-info">
+                        <div class="project-tag">ELITE SOCIAL NETWORK</div>
+                        <h3>Strugx Elite</h3>
+                        <p class="story-para">Premium encrypted social platform with Pure White Badge verification and Zeb Coin economy.</p>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-info">
+                        <div class="project-tag">CLOUD INFRASTRUCTURE</div>
+                        <h3>ZebZar Cloud Studio</h3>
+                        <p class="story-para">Fully synchronized, heavily encrypted backend ecosystem for real-world applications.</p>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <div class="project-info">
+                        <div class="project-tag">ENTERPRISE FRAMEWORK</div>
+                        <h3>Ajex Web Core</h3>
+                        <p class="story-para">Foundation layer powering all current and future platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TERMINAL -->
+        <div class="terminal fade-in">
+            <div class="terminal-header">SYSTEM STATUS — LIVE</div>
+            <div class="stat-row"><span>Base Location</span><span> Hanumangarh, India</span></div>
+            <div class="stat-row"><span>Age</span><span>20 Years</span></div>
+            <div class="stat-row"><span>Role</span><span>Founder &amp; Sole Architect</span></div>
+            <div class="stat-row"><span>Comm Link</span><span>ajexweb@gmail.com</span></div>
+            <div class="stat-row"><span>Network</span><span>@ajexweb</span></div>
+        </div>
+
+        <!-- CONTACT -->
+        <section class="contact-section">
+            <a href="mailto:ajexweb@gmail.com" class="btn-premium fade-in">
+                <span>Initialize Secure Contact</span>
+            </a>
+            <a href="https://instagram.com/ajexweb" target="_blank" class="btn-premium fade-in">
+                <span>Access Public Network</span>
+            </a>
+        </section>
+
+        <div class="footer fade-in">
+            Handcrafted in Hanumangarh, India • One Man Army Since 2023-2026
+        </div>
+
+    </div>
+
+    <script src="dev.js"></script>
+</body>
+</html>

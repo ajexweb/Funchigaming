@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funchi Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#050505;
+font-family:'Inter',sans-serif;
+color:#fff;
+overflow-x:hidden;
+padding:14px;
+min-height:100vh;
+}
+
+/* ========================= */
+/* BACKGROUND */
+/* ========================= */
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top left,#ffffff08,transparent 25%),
+radial-gradient(circle at bottom right,#ffffff05,transparent 25%);
+z-index:-2;
+}
+
+body::after{
+content:'';
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+background-size:34px 34px;
+z-index:-1;
+opacity:.55;
+}
+
+/* ========================= */
+/* MAIN */
+/* ========================= */
+
+.main{
+width:100%;
+max-width:1600px;
+margin:auto;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.header{
+background:#0a0a0a;
+border:1px solid #1d1d1d;
+border-radius:34px;
+padding:24px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+margin-bottom:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.brand img{
+width:72px;
+height:72px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #252525;
+background:#111;
+}
+
+.brandText h1{
+font-size:38px;
+font-weight:900;
+letter-spacing:-2px;
+}
+
+.brandText p{
+margin-top:6px;
+font-size:15px;
+color:#8f8f8f;
+}
+
+.badge{
+padding:14px 18px;
+border-radius:100px;
+background:#111;
+border:1px solid #262626;
+font-size:13px;
+font-weight:700;
+white-space:nowrap;
+}
+
+/* ========================= */
+/* GRID */
+/* ========================= */
+
+.grid{
+display:grid;
+grid-template-columns:420px 1fr;
+gap:20px;
+}
+
+/* ========================= */
+/* PANEL */
+/* ========================= */
+
+.panel{
+background:#0a0a0a;
+border:1px solid #1d1d1d;
+border-radius:34px;
+padding:26px;
+}
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+.title{
+font-size:34px;
+font-weight:900;
+letter-spacing:-2px;
+margin-bottom:10px;
+}
+
+.sub{
+font-size:15px;
+line-height:1.8;
+color:#8f8f8f;
+margin-bottom:28px;
+}
+
+/* ========================= */
+/* INPUTS */
+/* ========================= */
+
+.group{
+margin-bottom:18px;
+}
+
+.group label{
+display:block;
+margin-bottom:10px;
+font-size:14px;
+font-weight:700;
+color:#d4d4d4;
+}
+
+.input{
+width:100%;
+height:60px;
+border:none;
+outline:none;
+padding:0 18px;
+border-radius:18px;
+background:#111;
+border:1px solid #242424;
+color:#fff;
+font-size:15px;
+transition:.3s;
+}
+
+.input:focus{
+border-color:#4a4a4a;
+}
+
+textarea.input{
+height:110px;
+padding:18px;
+resize:none;
+}
+
+/* ========================= */
+/* PREVIEW */
+/* ========================= */
+
+.preview{
+margin-top:24px;
+background:#111;
+border:1px solid #232323;
+border-radius:28px;
+padding:22px;
+overflow:hidden;
+position:relative;
+}
+
+.previewGlow{
+position:absolute;
+width:180px;
+height:180px;
+background:#ffffff08;
+border-radius:50%;
+filter:blur(70px);
+top:-80px;
+right:-80px;
+}
+
+.previewTop{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+position:relative;
+z-index:2;
+}
+
+.previewLeft{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.previewIcon{
+width:72px;
+height:72px;
+border-radius:22px;
+background:#161616;
+border:1px solid #252525;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.previewIcon img{
+width:46px;
+height:46px;
+object-fit:contain;
+}
+
+.previewText h2{
+font-size:26px;
+font-weight:900;
+letter-spacing:-1px;
+}
+
+.previewText p{
+margin-top:5px;
+font-size:13px;
+color:#8d8d8d;
+}
+
+.previewStatus{
+padding:11px 15px;
+border-radius:100px;
+background:#181818;
+border:1px solid #252525;
+font-size:12px;
+font-weight:700;
+}
+
+.previewNumber{
+margin-top:28px;
+font-size:58px;
+font-weight:900;
+letter-spacing:-3px;
+}
+
+.previewNumberText{
+margin-top:5px;
+font-size:15px;
+color:#8d8d8d;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+margin-top:24px;
+}
+
+.btn{
+height:58px;
+border:none;
+border-radius:18px;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+transition:.25s;
+}
+
+.saveBtn{
+background:#fff;
+color:#000;
+}
+
+.clearBtn{
+background:#151515;
+border:1px solid #242424;
+color:#fff;
+}
+
+.btn:hover{
+transform:scale(.98);
+}
+
+/* ========================= */
+/* TOP RIGHT */
+/* ========================= */
+
+.rightTop{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin-bottom:22px;
+flex-wrap:wrap;
+}
+
+.search{
+flex:1;
+min-width:240px;
+height:60px;
+border:none;
+outline:none;
+padding:0 18px;
+border-radius:18px;
+background:#111;
+border:1px solid #242424;
+color:#fff;
+font-size:15px;
+}
+
+.total{
+padding:15px 18px;
+border-radius:18px;
+background:#111;
+border:1px solid #242424;
+font-size:14px;
+font-weight:700;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:20px;
+}
+
+/* ========================= */
+/* CARD */
+/* ========================= */
+
+.card{
+position:relative;
+overflow:hidden;
+background:#111;
+border:1px solid #242424;
+border-radius:30px;
+padding:24px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:#3a3a3a;
+}
+
+.glow{
+position:absolute;
+width:180px;
+height:180px;
+background:#ffffff08;
+border-radius:50%;
+filter:blur(70px);
+top:-80px;
+right:-80px;
+}
+
+.cardTop{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+position:relative;
+z-index:2;
+}
+
+.cardLeft{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.icon{
+width:72px;
+height:72px;
+border-radius:22px;
+background:#161616;
+border:1px solid #252525;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.icon img{
+width:46px;
+height:46px;
+object-fit:contain;
+}
+
+.text h2{
+font-size:28px;
+font-weight:900;
+letter-spacing:-1px;
+}
+
+.text p{
+margin-top:5px;
+font-size:13px;
+color:#8d8d8d;
+}
+
+.status{
+padding:11px 15px;
+border-radius:100px;
+background:#181818;
+border:1px solid #252525;
+font-size:12px;
+font-weight:700;
+}
+
+.number{
+margin-top:28px;
+font-size:58px;
+font-weight:900;
+letter-spacing:-3px;
+}
+
+.numberText{
+margin-top:5px;
+font-size:15px;
+color:#8d8d8d;
+}
+
+.url{
+margin-top:18px;
+padding:15px;
+border-radius:18px;
+background:#151515;
+border:1px solid #242424;
+font-size:13px;
+line-height:1.7;
+word-break:break-all;
+color:#9d9d9d;
+}
+
+/* ========================= */
+/* CARD BUTTONS */
+/* ========================= */
+
+.cardButtons{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin-top:22px;
+}
+
+.cardBtn{
+height:52px;
+border:none;
+border-radius:16px;
+font-size:14px;
+font-weight:800;
+cursor:pointer;
+transition:.25s;
+}
+
+.editBtn{
+background:#fff;
+color:#000;
+}
+
+.deleteBtn{
+background:#1a1a1a;
+border:1px solid #252525;
+color:#fff;
+}
+
+.openBtn{
+background:#151515;
+border:1px solid #242424;
+color:#fff;
+}
+
+.cardBtn:hover{
+transform:scale(.97);
+}
+
+/* ========================= */
+/* EMPTY */
+/* ========================= */
+
+.empty{
+width:100%;
+padding:80px 20px;
+border-radius:28px;
+background:#111;
+border:1px dashed #2b2b2b;
+text-align:center;
+}
+
+.empty h2{
+font-size:34px;
+font-weight:900;
+letter-spacing:-1px;
+}
+
+.empty p{
+margin-top:10px;
+font-size:15px;
+color:#8d8d8d;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:1150px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+body{
+padding:12px;
+}
+
+.header{
+padding:22px;
+border-radius:30px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.brand img{
+width:66px;
+height:66px;
+}
+
+.brandText h1{
+font-size:32px;
+}
+
+.badge{
+width:100%;
+text-align:center;
+}
+
+.panel{
+padding:22px;
+border-radius:30px;
+}
+
+.title{
+font-size:30px;
+}
+
+.buttons{
+grid-template-columns:1fr;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.cardButtons{
+grid-template-columns:1fr;
+}
+
+.previewTop{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.cardTop{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.number{
+font-size:48px;
+}
+
+.previewNumber{
+font-size:48px;
+}
+
+}
+
+@media(max-width:420px){
+
+.previewIcon{
+width:64px;
+height:64px;
+}
+
+.previewIcon img{
+width:40px;
+height:40px;
+}
+
+.icon{
+width:64px;
+height:64px;
+}
+
+.icon img{
+width:40px;
+height:40px;
+}
+
+.text h2{
+font-size:24px;
+}
+
+.previewText h2{
+font-size:24px;
+}
+
+.number{
+font-size:42px;
+}
+
+.previewNumber{
+font-size:42px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="main">
+
+<!-- ========================= -->
+<!-- HEADER -->
+<!-- ========================= -->
+
+<div class="header">
+
+<div class="brand">
+
+<img src="funchi.png">
+
+<div class="brandText">
+<h1>Funchi Admin</h1>
+<p>Developer - Ajex Web</p>
+</div>
+
+</div>
+
+<div class="badge">
+Realtime Firebase Dashboard
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- GRID -->
+<!-- ========================= -->
+
+<div class="grid">
+
+<!-- ========================= -->
+<!-- LEFT -->
+<!-- ========================= -->
+
+<div class="panel">
+
+<h2 class="title">
+Manage Platform
+</h2>
+
+<p class="sub">
+Add, edit and manage all social platform cards from admin dashboard.
+Changes update instantly on user panel.
+</p>
+
+<div class="group">
+<label>Platform Name</label>
+<input type="text" class="input" id="title" placeholder="Youtube">
+</div>
+
+<div class="group">
+<label>Subtitle</label>
+<input type="text" class="input" id="subtitle" placeholder="Funchi Gaming">
+</div>
+
+<div class="group">
+<label>Total Count</label>
+<input type="text" class="input" id="count" placeholder="201">
+</div>
+
+<div class="group">
+<label>Count Text</label>
+<input type="text" class="input" id="countText" placeholder="Subscribers">
+</div>
+
+<div class="group">
+<label>Status</label>
+<input type="text" class="input" id="status" placeholder="Video">
+</div>
+
+<div class="group">
+<label>Icon Image Path</label>
+<input type="text" class="input" id="icon" placeholder="youtube.png">
+</div>
+
+<div class="group">
+<label>Platform URL</label>
+<textarea class="input" id="url" placeholder="https://youtube.com"></textarea>
+</div>
+
+<!-- ========================= -->
+<!-- PREVIEW -->
+<!-- ========================= -->
+
+<div class="preview">
+
+<div class="previewGlow"></div>
+
+<div class="previewTop">
+
+<div class="previewLeft">
+
+<div class="previewIcon">
+
+<img src="youtube.png" id="previewIcon"
+onerror="this.src='funchi.png'">
+
+</div>
+
+<div class="previewText">
+
+<h2 id="previewTitle">
+Youtube
+</h2>
+
+<p id="previewSubtitle">
+Funchi Gaming
+</p>
+
+</div>
+
+</div>
+
+<div class="previewStatus" id="previewStatus">
+Video
+</div>
+
+</div>
+
+<div class="previewNumber" id="previewCount">
+201
+</div>
+
+<div class="previewNumberText" id="previewCountText">
+Subscribers
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- BUTTONS -->
+<!-- ========================= -->
+
+<div class="buttons">
+
+<button class="btn saveBtn"
+onclick="savePlatform()">
+Save Platform
+</button>
+
+<button class="btn clearBtn"
+onclick="clearForm()">
+Clear Form
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- RIGHT -->
+<!-- ========================= -->
+
+<div class="panel">
+
+<div class="rightTop">
+
+<input type="text"
+class="search"
+id="searchInput"
+placeholder="Search Platform...">
+
+<div class="total" id="totalPlatforms">
+0 Platforms
+</div>
+
+</div>
+
+<div class="cards" id="cards">
+
+<div class="empty">
+
+<h2>No Platforms</h2>
+
+<p>
+Add your first social platform.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- FIREBASE -->
+<!-- ========================= -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "AIzaSyDPJp7CPgKKtgTVSzxJ2TZjMLl3wFVYut8",
+authDomain: "funchi-7e6ec.firebaseapp.com",
+databaseURL: "https://funchi-7e6ec-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId: "funchi-7e6ec",
+storageBucket: "funchi-7e6ec.firebasestorage.app",
+messagingSenderId: "480595895579",
+appId: "1:480595895579:web:5bda7abd8a9639d0fb9fbe",
+measurementId: "G-Y17H40T0ZC"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+</script>
+
+<!-- ========================= -->
+<!-- SCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+let editId = null;
+
+const title =
+document.getElementById("title");
+
+const subtitle =
+document.getElementById("subtitle");
+
+const count =
+document.getElementById("count");
+
+const countText =
+document.getElementById("countText");
+
+const statusText =
+document.getElementById("status");
+
+const icon =
+document.getElementById("icon");
+
+const url =
+document.getElementById("url");
+
+const cards =
+document.getElementById("cards");
+
+const totalPlatforms =
+document.getElementById("totalPlatforms");
+
+/* ========================= */
+/* LIVE PREVIEW */
+/* ========================= */
+
+function updatePreview(){
+
+document.getElementById("previewTitle")
+.innerText =
+title.value || "Youtube";
+
+document.getElementById("previewSubtitle")
+.innerText =
+subtitle.value || "Funchi Gaming";
+
+document.getElementById("previewCount")
+.innerText =
+count.value || "201";
+
+document.getElementById("previewCountText")
+.innerText =
+countText.value || "Subscribers";
+
+document.getElementById("previewStatus")
+.innerText =
+statusText.value || "Video";
+
+document.getElementById("previewIcon")
+.src =
+icon.value || "youtube.png";
+
+}
+
+title.addEventListener("input",updatePreview);
+subtitle.addEventListener("input",updatePreview);
+count.addEventListener("input",updatePreview);
+countText.addEventListener("input",updatePreview);
+statusText.addEventListener("input",updatePreview);
+icon.addEventListener("input",updatePreview);
+
+/* ========================= */
+/* SAVE */
+/* ========================= */
+
+function savePlatform(){
+
+if(
+title.value === "" ||
+subtitle.value === "" ||
+count.value === "" ||
+countText.value === "" ||
+statusText.value === "" ||
+icon.value === "" ||
+url.value === ""
+){
+
+alert("Fill all fields");
+
+return;
+
+}
+
+const data = {
+
+title:title.value,
+subtitle:subtitle.value,
+count:count.value,
+countText:countText.value,
+status:statusText.value,
+icon:icon.value,
+url:url.value
+
+};
+
+if(editId){
+
+db.ref("platforms/" + editId)
+.update(data);
+
+alert("Platform Updated");
+
+editId = null;
+
+}else{
+
+const id = Date.now();
+
+db.ref("platforms/" + id)
+.set(data);
+
+alert("Platform Added");
+
+}
+
+clearForm();
+
+}
+
+/* ========================= */
+/* CLEAR */
+/* ========================= */
+
+function clearForm(){
+
+title.value = "";
+subtitle.value = "";
+count.value = "";
+countText.value = "";
+statusText.value = "";
+icon.value = "";
+url.value = "";
+
+editId = null;
+
+updatePreview();
+
+}
+
+/* ========================= */
+/* LOAD */
+/* ========================= */
+
+db.ref("platforms")
+.on("value",(snapshot)=>{
+
+const data = snapshot.val();
+
+cards.innerHTML = "";
+
+if(data){
+
+const keys = Object.keys(data);
+
+totalPlatforms.innerText =
+keys.length + " Platforms";
+
+keys.reverse().forEach((key)=>{
+
+const item = data[key];
+
+cards.innerHTML += `
+
+<div class="card">
+
+<div class="glow"></div>
+
+<div class="cardTop">
+
+<div class="cardLeft">
+
+<div class="icon">
+
+<img src="${item.icon}"
+onerror="this.src='funchi.png'">
+
+</div>
+
+<div class="text">
+
+<h2>${item.title}</h2>
+
+<p>${item.subtitle}</p>
+
+</div>
+
+</div>
+
+<div class="status">
+${item.status}
+</div>
+
+</div>
+
+<div class="number">
+${item.count}
+</div>
+
+<div class="numberText">
+${item.countText}
+</div>
+
+<div class="url">
+${item.url}
+</div>
+
+<div class="cardButtons">
+
+<button class="cardBtn editBtn"
+onclick="editPlatform('${key}')">
+Edit
+</button>
+
+<button class="cardBtn deleteBtn"
+onclick="deletePlatform('${key}')">
+Delete
+</button>
+
+<button class="cardBtn openBtn"
+onclick="window.open('${item.url}','_blank')">
+Open
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}else{
+
+cards.innerHTML = `
+
+<div class="empty">
+
+<h2>No Platforms</h2>
+
+<p>
+Add your first social platform.
+</p>
+
+</div>
+
+`;
+
+totalPlatforms.innerText =
+"0 Platforms";
+
+}
+
+});
+
+/* ========================= */
+/* EDIT */
+/* ========================= */
+
+function editPlatform(id){
+
+db.ref("platforms/" + id)
+.once("value",(snapshot)=>{
+
+const item = snapshot.val();
+
+title.value = item.title;
+subtitle.value = item.subtitle;
+count.value = item.count;
+countText.value = item.countText;
+statusText.value = item.status;
+icon.value = item.icon;
+url.value = item.url;
+
+editId = id;
+
+updatePreview();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+}
+
+/* ========================= */
+/* DELETE */
+/* ========================= */
+
+function deletePlatform(id){
+
+const confirmDelete =
+confirm("Delete this platform?");
+
+if(confirmDelete){
+
+db.ref("platforms/" + id)
+.remove();
+
+}
+
+}
+
+/* ========================= */
+/* SEARCH */
+/* ========================= */
+
+document.getElementById("searchInput")
+.addEventListener("keyup",function(){
+
+const value =
+this.value.toLowerCase();
+
+const card =
+document.querySelectorAll(".card");
+
+card.forEach((item)=>{
+
+const text =
+item.innerText.toLowerCase();
+
+item.style.display =
+text.includes(value)
+? "block"
+: "none";
+
+});
+
+});
+
+/* ========================= */
+/* AUTO EFFECT */
+/* ========================= */
+
+setInterval(()=>{
+
+document.querySelectorAll(".number")
+.forEach(el=>{
+
+el.style.opacity=".7";
+
+setTimeout(()=>{
+
+el.style.opacity="1";
+
+},250);
+
+});
+
+},3000);
+
+</script>
+
+</body>
+</html>

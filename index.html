@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Funchi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+font-family:'Manrope',sans-serif;
+overflow-x:hidden;
+color:#fff;
+padding:14px;
+text-rendering:optimizeLegibility;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+/* ======================= */
+/* BACKGROUND */
+/* ======================= */
+
+.background{
+position:fixed;
+inset:0;
+z-index:-10;
+overflow:hidden;
+}
+
+.background::before{
+content:'';
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at top left,#ffffff08,transparent 24%),
+radial-gradient(circle at bottom right,#ffffff05,transparent 24%);
+}
+
+.background::after{
+content:'';
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+background-size:34px 34px;
+opacity:.6;
+}
+
+/* ======================= */
+/* MAIN */
+/* ======================= */
+
+.main{
+width:100%;
+max-width:1450px;
+margin:auto;
+}
+
+/* ======================= */
+/* TOP BAR */
+/* ======================= */
+
+.top{
+width:100%;
+background:#0a0a0a;
+border:1px solid #1a1a1a;
+border-radius:30px;
+padding:22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px;
+margin-bottom:18px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:16px;
+min-width:0;
+}
+
+.brand img{
+width:68px;
+height:68px;
+border-radius:50%;
+object-fit:cover;
+background:#111;
+border:2px solid #202020;
+flex-shrink:0;
+}
+
+.brandText{
+min-width:0;
+}
+
+.brandText h1{
+font-size:34px;
+font-weight:800;
+letter-spacing:-1.5px;
+line-height:1;
+white-space:nowrap;
+}
+
+.brandText p{
+margin-top:8px;
+font-size:14px;
+font-weight:500;
+color:#8d8d8d;
+line-height:1.4;
+}
+
+.tag{
+padding:13px 18px;
+background:#111;
+border:1px solid #222;
+border-radius:100px;
+font-size:13px;
+font-weight:700;
+white-space:nowrap;
+flex-shrink:0;
+}
+
+/* ======================= */
+/* GRID */
+/* ======================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+/* ======================= */
+/* CARD */
+/* ======================= */
+
+.card{
+position:relative;
+overflow:hidden;
+background:#0a0a0a;
+border:1px solid #1a1a1a;
+border-radius:34px;
+padding:24px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+min-height:285px;
+transition:.25s ease;
+}
+
+.card:hover{
+border-color:#303030;
+transform:translateY(-3px);
+}
+
+.glow{
+position:absolute;
+width:220px;
+height:220px;
+background:#ffffff08;
+border-radius:50%;
+filter:blur(80px);
+top:-100px;
+right:-100px;
+pointer-events:none;
+}
+
+/* ======================= */
+/* CARD TOP */
+/* ======================= */
+
+.cardTop{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:16px;
+position:relative;
+z-index:2;
+}
+
+.platform{
+display:flex;
+align-items:center;
+gap:15px;
+min-width:0;
+flex:1;
+}
+
+.iconBox{
+width:74px;
+height:74px;
+background:#121212;
+border:1px solid #202020;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+flex-shrink:0;
+}
+
+.iconBox img{
+width:44px;
+height:44px;
+object-fit:contain;
+}
+
+.platformText{
+min-width:0;
+flex:1;
+}
+
+.platformText h2{
+font-size:31px;
+font-weight:800;
+line-height:1.1;
+letter-spacing:-1.5px;
+word-break:break-word;
+}
+
+.platformText p{
+margin-top:8px;
+font-size:14px;
+font-weight:500;
+line-height:1.5;
+color:#8d8d8d;
+word-break:break-word;
+}
+
+.status{
+padding:12px 15px;
+background:#111;
+border:1px solid #202020;
+border-radius:100px;
+font-size:12px;
+font-weight:700;
+flex-shrink:0;
+white-space:nowrap;
+}
+
+/* ======================= */
+/* COUNTER */
+/* ======================= */
+
+.count{
+margin-top:34px;
+font-size:68px;
+font-weight:800;
+letter-spacing:-4px;
+line-height:.95;
+}
+
+.countText{
+margin-top:10px;
+font-size:15px;
+font-weight:500;
+line-height:1.5;
+color:#8d8d8d;
+}
+
+/* ======================= */
+/* BUTTONS */
+/* ======================= */
+
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:30px;
+}
+
+.buttons button{
+height:56px;
+border:none;
+border-radius:18px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+font-family:'Manrope',sans-serif;
+}
+
+.buttons button:active{
+transform:scale(.97);
+}
+
+.openBtn{
+background:#fff;
+color:#000;
+}
+
+.shareBtn{
+background:#121212;
+border:1px solid #202020;
+color:#fff;
+}
+
+/* ======================= */
+/* DEV CARD */
+/* ======================= */
+
+.devCard{
+margin-top:18px;
+background:#0a0a0a;
+border:1px solid #1a1a1a;
+border-radius:32px;
+padding:24px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+text-decoration:none;
+transition:.25s;
+}
+
+.devCard:hover{
+border-color:#303030;
+transform:translateY(-3px);
+}
+
+.devLeft{
+display:flex;
+align-items:center;
+gap:16px;
+min-width:0;
+}
+
+.devIcon{
+width:68px;
+height:68px;
+background:#121212;
+border:1px solid #202020;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+flex-shrink:0;
+}
+
+.devIcon img{
+width:42px;
+height:42px;
+object-fit:contain;
+}
+
+.devText{
+min-width:0;
+}
+
+.devText h2{
+font-size:34px;
+font-weight:800;
+letter-spacing:-1.5px;
+line-height:1;
+color:#fff;
+}
+
+.devText p{
+margin-top:8px;
+font-size:14px;
+font-weight:500;
+line-height:1.5;
+color:#8d8d8d;
+}
+
+.arrow{
+width:58px;
+height:58px;
+background:#121212;
+border:1px solid #202020;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+font-weight:700;
+color:#fff;
+flex-shrink:0;
+}
+
+/* ======================= */
+/* MOBILE */
+/* ======================= */
+
+@media(max-width:1050px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.card{
+min-height:auto;
+}
+
+}
+
+@media(max-width:650px){
+
+body{
+padding:12px;
+}
+
+.top{
+padding:20px;
+border-radius:28px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.brand{
+width:100%;
+}
+
+.brand img{
+width:62px;
+height:62px;
+}
+
+.brandText h1{
+font-size:30px;
+}
+
+.brandText p{
+font-size:13px;
+}
+
+.tag{
+width:100%;
+text-align:center;
+padding:14px;
+}
+
+.card{
+padding:22px;
+border-radius:30px;
+}
+
+.cardTop{
+gap:14px;
+}
+
+.platform{
+gap:13px;
+}
+
+.iconBox{
+width:66px;
+height:66px;
+border-radius:20px;
+}
+
+.iconBox img{
+width:40px;
+height:40px;
+}
+
+.platformText h2{
+font-size:25px;
+line-height:1.15;
+}
+
+.platformText p{
+font-size:13px;
+margin-top:7px;
+}
+
+.status{
+padding:10px 13px;
+font-size:11px;
+}
+
+.count{
+font-size:56px;
+margin-top:28px;
+}
+
+.countText{
+font-size:14px;
+}
+
+.buttons{
+margin-top:26px;
+}
+
+.buttons button{
+height:54px;
+font-size:15px;
+border-radius:16px;
+}
+
+.devCard{
+padding:22px;
+border-radius:30px;
+}
+
+.devIcon{
+width:62px;
+height:62px;
+}
+
+.devIcon img{
+width:38px;
+height:38px;
+}
+
+.devText h2{
+font-size:28px;
+}
+
+.devText p{
+font-size:13px;
+}
+
+.arrow{
+width:52px;
+height:52px;
+font-size:20px;
+}
+
+}
+
+@media(max-width:420px){
+
+.platformText h2{
+font-size:22px;
+}
+
+.count{
+font-size:48px;
+}
+
+.buttons{
+grid-template-columns:1fr;
+}
+
+.buttons button{
+width:100%;
+}
+
+.devText h2{
+font-size:24px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="main">
+
+<!-- ======================= -->
+<!-- TOP -->
+<!-- ======================= -->
+
+<div class="top">
+
+<div class="brand">
+
+<img src="funchi.png">
+
+<div class="brandText">
+<h1>Funchi</h1>
+<p>Developer - Ajex Web</p>
+</div>
+
+</div>
+
+<div class="tag">
+ALL OFFICIAL LINKS
+</div>
+
+</div>
+
+<!-- ======================= -->
+<!-- GRID -->
+<!-- ======================= -->
+
+<div class="grid" id="grid"></div>
+
+<!-- ======================= -->
+<!-- DEV CARD -->
+<!-- ======================= -->
+
+<a href="dev.html" class="devCard">
+
+<div class="devLeft">
+
+<div class="devIcon">
+<img src="dev.png">
+</div>
+
+<div class="devText">
+<h2>Developer Information</h2>
+<p>About Developer • Contact • Details</p>
+</div>
+
+</div>
+
+<div class="arrow">
+›
+</div>
+
+</a>
+
+</div>
+
+<!-- ======================= -->
+<!-- FIREBASE -->
+<!-- ======================= -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+apiKey: "AIzaSyDPJp7CPgKKtgTVSzxJ2TZjMLl3wFVYut8",
+authDomain: "funchi-7e6ec.firebaseapp.com",
+databaseURL: "https://funchi-7e6ec-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId: "funchi-7e6ec",
+storageBucket: "funchi-7e6ec.firebasestorage.app",
+messagingSenderId: "480595895579",
+appId: "1:480595895579:web:5bda7abd8a9639d0fb9fbe",
+measurementId: "G-Y17H40T0ZC"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+
+</script>
+
+<script>
+
+/* ======================= */
+/* DEFAULT DATA */
+/* ======================= */
+
+const defaultPlatforms = [
+
+{
+title:"Youtube",
+subtitle:"Funchi Gaming",
+count:"201",
+countText:"Subscribers",
+status:"Video",
+icon:"youtube.png",
+url:"https://youtube.com"
+},
+
+{
+title:"Telegram Channel",
+subtitle:"Funchi Gaming",
+count:"10K",
+countText:"Subscribers",
+status:"Channel",
+icon:"telegram.png",
+url:"https://telegram.org"
+},
+
+{
+title:"Instagram",
+subtitle:"Official Page",
+count:"999",
+countText:"Followers",
+status:"Reels",
+icon:"instagram.png",
+url:"https://instagram.com"
+},
+
+{
+title:"Discord Server",
+subtitle:"Gaming Community",
+count:"560",
+countText:"Members",
+status:"Online",
+icon:"discord.png",
+url:"https://discord.com"
+}
+
+];
+
+/* ======================= */
+/* GRID */
+/* ======================= */
+
+const grid = document.getElementById("grid");
+
+/* ======================= */
+/* RENDER */
+/* ======================= */
+
+function renderCards(data){
+
+grid.innerHTML = "";
+
+data.forEach((item)=>{
+
+grid.innerHTML += `
+
+<div class="card">
+
+<div class="glow"></div>
+
+<div>
+
+<div class="cardTop">
+
+<div class="platform">
+
+<div class="iconBox">
+
+<img src="${item.icon}"
+onerror="this.src='funchi.png'">
+
+</div>
+
+<div class="platformText">
+
+<h2>${item.title}</h2>
+
+<p>${item.subtitle}</p>
+
+</div>
+
+</div>
+
+<div class="status">
+${item.status}
+</div>
+
+</div>
+
+<div class="count">
+${item.count}
+</div>
+
+<div class="countText">
+${item.countText}
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button class="openBtn"
+onclick="openPlatform('${item.url}')">
+Open
+</button>
+
+<button class="shareBtn"
+onclick="sharePlatform('${item.url}')">
+Share
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* ======================= */
+/* OPEN */
+/* ======================= */
+
+function openPlatform(url){
+
+window.open(url,'_blank');
+
+}
+
+/* ======================= */
+/* SHARE */
+/* ======================= */
+
+function sharePlatform(url){
+
+if(navigator.share){
+
+navigator.share({
+title:"Funchi",
+url:url
+});
+
+}else{
+
+navigator.clipboard.writeText(url);
+
+alert("Link copied");
+
+}
+
+}
+
+/* ======================= */
+/* FIREBASE */
+/* ======================= */
+
+db.ref("platforms").on("value",(snapshot)=>{
+
+const data = snapshot.val();
+
+if(data){
+
+const arr = Object.values(data);
+
+renderCards(arr);
+
+}else{
+
+renderCards(defaultPlatforms);
+
+}
+
+});
+
+/* ======================= */
+/* EFFECT */
+/* ======================= */
+
+setInterval(()=>{
+
+document.querySelectorAll(".count")
+.forEach((el)=>{
+
+el.style.opacity=".72";
+
+setTimeout(()=>{
+
+el.style.opacity="1";
+
+},220);
+
+});
+
+},3000);
+
+</script>
+
+</body>
+</html>
